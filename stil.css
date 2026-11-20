@@ -149,3 +149,38 @@ body.header-page {
 	border-radius: 10px;
 	text-align: center;
 }
+
+
+/* Rutnät för de 4 vanorna (2x2 rutor) */
+.vanor-rutnat {
+	display: grid;
+	grid-template-columns: 1fr 1fr; /* Skapar två lika breda kolumner */
+	gap: 20px;                      /* Mellanrum mellan rutorna */
+	margin: 25px 0;                 /* Luft ovanför och under rutnätet */
+}
+
+/* Utseendet på varje enskild ruta */
+.vana-ruta {
+	background-color: rgba(255, 255, 255, 0.7); /* Ljus, lätt genomskinlig bakgrund så sidans färg anas */
+	border: 2px solid rgba(0, 0, 0, 0.15);      /* Diskret ram runt rutan */
+	border-radius: 12px;                        /* Mjukt rundade hörn */
+	padding: 20px;                              /* Luft inne i rutan runt texten */
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);  /* Lätt skugga som lyfter rutan */
+}
+
+.vana-ruta h4 {
+	margin-top: 0;      /* Tar bort onödig luft överst i rutan */
+	margin-bottom: 10px;
+	font-size: 1.1em;
+}
+
+.vana-ruta p {
+	margin-bottom: 0;
+}
+
+/* Gör att rutorna hamnar under varandra på små mobilskärmar */
+@media (max-width: 600px) {
+	.vanor-rutnat {
+		grid-template-columns: 1fr;
+	}
+}
