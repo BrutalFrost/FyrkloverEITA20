@@ -27,8 +27,28 @@ body {
 	position: fixed;
 	top: 0;
 	left: 0;
+	z-index: 1;
 	width: 100%;
 	box-sizing: border-box;
+}
+
+.page-content {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: transparent;
+}
+
+body.header-page {
+	display: block;
+	height: 100vh;
+	min-height: 100vh;
+	overflow: hidden;
+	padding: 0;
+	gap: 0;
+	background: transparent;
 }
 
 .delomrade {
@@ -76,6 +96,26 @@ body {
 .knappar a.active {
 	background: rgb(from var(--farg) r g b/ 50%);
 }
+
+.knappar-btn {
+	color: black;
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	padding: 0 10px;
+	background: none;
+	border: none;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background 0.3s ease;
+	--farg: #FFB459;
+}
+
+.knappar-btn:hover {
+	background: linear-gradient(to bottom, var(--farg), color-mix(in srgb, var(--farg) 50%, transparent));
+}
+
 
 
 .lightgreen{
@@ -128,4 +168,329 @@ body {
 	padding: 20px;
 	border-radius: 10px;
 	text-align: center;
+}
+
+
+
+/* Rutnät för de 4 vanorna (2x2 rutor) */
+.vanor-rutnat {
+	display: grid;
+	grid-template-columns: 1fr 1fr; /* Skapar två lika breda kolumner */
+	gap: 20px;                      /* Mellanrum mellan rutorna */
+	margin: 25px 0;                 /* Luft ovanför och under rutnätet */
+}
+
+/* Utseendet på varje enskild ruta */
+.vana-ruta {
+	background-color: rgba(255, 255, 255, 0.7); /* Ljus, lätt genomskinlig bakgrund så sidans färg anas */
+	border: 2px solid rgba(0, 0, 0, 0.15);      /* Diskret ram runt rutan */
+	border-radius: 12px;                        /* Mjukt rundade hörn */
+	padding: 20px;                              /* Luft inne i rutan runt texten */
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);  /* Lätt skugga som lyfter rutan */
+}
+
+.vana-ruta h4 {
+	margin-top: 0;      /* Tar bort onödig luft överst i rutan */
+	margin-bottom: 10px;
+	font-size: 1.1em;
+}
+
+.vana-ruta p {
+	margin-bottom: 0;
+}
+
+/* Gör att rutorna hamnar under varandra på små mobilskärmar */
+@media (max-width: 600px) {
+	.vanor-rutnat {
+		grid-template-columns: 1fr;
+		}
+}
+
+/* ===== QUIZ STYLES ===== */
+.quiz-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1000;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+.quiz-modal.hidden {
+	display: none;
+}
+
+.quiz-container {
+	background-color: white;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+	max-width: 600px;
+	width: 100%;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.quiz-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px;
+	border-bottom: 2px solid #f0f0f0;
+	background-color: color-mix(in srgb, #AEEB86 50%, transparent);
+	color: black;
+}
+
+.quiz-header h2 {
+	margin: 0;
+	font-size: 24px;
+}
+
+.close-btn {
+	background: none;
+	border: none;
+	font-size: 28px;
+	cursor: pointer;
+	color: black;
+	transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+	transform: scale(1.2);
+}
+
+.quiz-content {
+	flex: 1;
+	overflow-y: auto;
+	padding: 30px;
+}
+
+.quiz-results {
+	flex: 1;
+	overflow-y: auto;
+	padding: 30px;
+}
+
+.quiz-results.hidden {
+	display: none;
+}
+
+.quiz-content.hidden {
+	display: none;
+}
+
+.question-card {
+	animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.question-card h3 {
+	color: #667eea;
+	margin-top: 0;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.question-text {
+	font-size: 18px;
+	font-weight: bold;
+	color: #333;
+	margin: 15px 0 25px 0;
+}
+
+.answers-container {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 10px;
+	margin: 20px 0;
+}
+
+.answer-btn {
+	padding: 15px;
+	border: 2px solid #ddd;
+	border-radius: 8px;
+	background-color: #f9f9f9;
+	cursor: pointer;
+	text-align: left;
+	font-size: 15px;
+	transition: all 0.3s ease;
+	color: #333;
+}
+
+.answer-btn:hover {
+	border-color: #667eea;
+	background-color: #f0f4ff;
+	transform: translateX(5px);
+}
+
+.answer-btn.selected {
+	border-color: #667eea;
+	background-color: #e8ecff;
+	font-weight: bold;
+	color: #667eea;
+}
+
+.btn-nav {
+	padding: 10px 20px;
+	margin-top: 20px;
+	margin-right: 10px;
+	background-color: #f0f0f0;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background-color 0.3s ease;
+}
+
+.btn-nav:hover {
+	background-color: #e0e0e0;
+}
+
+.quiz-footer {
+	padding: 20px;
+	border-top: 2px solid #f0f0f0;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	background-color: #f9f9f9;
+}
+
+.btn-primary {
+	background-color: #667eea;
+	color: white;
+	border: none;
+	padding: 12px 30px;
+	border-radius: 5px;
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 15px;
+	transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+	background-color: #5568d3;
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+	background-color: #cccccc;
+	color: #999999;
+	cursor: not-allowed;
+}
+
+.btn-primary:disabled:hover,
+.btn-primary.disabled:hover {
+	background-color: #cccccc;
+}
+
+.btn-primary.hidden {
+	display: none;
+}
+
+.btn-secondary {
+	background-color: #FF6B6B;
+	color: white;
+	border: none;
+	padding: 12px 30px;
+	border-radius: 5px;
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 15px;
+	transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+	background-color: #FF5252;
+}
+
+.btn-secondary.hidden {
+	display: none;
+}
+
+.results-summary {
+	text-align: center;
+	padding: 20px;
+	background-color: color-mix(in srgb, #AEEB86 50%, transparent);
+	color: black;
+	margin-bottom: 20px;
+}
+
+.results-summary h3 {
+	margin: 0 0 10px 0;
+	font-size: 20px;
+}
+
+.results-score {
+	font-size: 24px;
+	font-weight: bold;
+	margin: 0;
+}
+
+.results-list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 15px;
+}
+
+.result-item {
+	padding: 15px;
+	border-left: 5px solid #ddd;
+	border-radius: 5px;
+	display: flex;
+	background-color: #f9f9f9;
+}
+
+.result-item.correct {
+	border-left-color: #4CAF50;
+	background-color: #f1f8f4;
+}
+
+.result-item.incorrect {
+	border-left-color: #FF6B6B;
+	background-color: #fef5f5;
+}
+
+.result-content p {
+	margin: 5px 0;
+	font-size: 14px;
+	color: #333;
+}
+
+.result-question {
+	font-weight: bold;
+	color: #333;
+}
+
+.result-answer {
+	color: #666;
+}
+
+.result-correct {
+	color: #4CAF50;
+	font-weight: bold;
+}
+
+.results-footer {
+	display: flex;
+	justify-content: center;
+	padding: 20px;
+	margin-top: 20px;
+	border-top: 2px solid #f0f0f0;
 }

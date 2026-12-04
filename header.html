@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+	<head>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="stil.css">
+		<title>InfoHållbar AB</title>
+	</head>
+	<body class="header-page">
+		<div class="header">
+			<h1>InfoHållbar AB</h1>
+			<nav class="knappar">
+				<a href="Framsida.html" class="active" target="page-content">Startsida</a>
+				<a href="Livsmedel.html" target="page-content">Livsmedel</a>
+				<a href="Transport.html" target="page-content">transport</a>
+				<a href="Nedskräpning.html" target="page-content">Nedskräpning</a>
+				<a href="Textil.html" target="page-content">Textil</a>
+				<button id="quiz-btn" class="knappar-btn">Quiz</button>
+			</nav>
+		</div>
+
+		<div id="quiz-modal" class="quiz-modal hidden">
+			<div class="quiz-container">
+				<div class="quiz-header">
+					<h2 id="quiz-title">Hållbarhets Quiz</h2>
+					<button id="close-quiz" class="close-btn">&times;</button>
+				</div>
+				<div id="quiz-content" class="quiz-content"></div>
+				<div id="quiz-results" class="quiz-results hidden"></div>
+				<div class="quiz-footer">
+					<button id="restart-quiz" class="btn-secondary hidden">Starta om</button>
+					<button id="submit-quiz" class="btn-primary">Skicka svar</button>
+				</div>
+			</div>
+		</div>
+
+		<iframe class="page-content" name="page-content" title="Sidinnehåll"></iframe>
+		<script src="header.js"></script>
+	</body>
+</html>
