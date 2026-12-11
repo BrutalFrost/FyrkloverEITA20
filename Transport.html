@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sv">
 	<head>
@@ -5,6 +6,24 @@
 		<link rel="stylesheet" href="stil.css">
 		<script src="sidram.js"></script>
 		<title>InfoHållbar AB - Transporter</title>
+		
+<style> /* Anpassar utseendet endast på transportsidan */
+    .content > p, .content > ul {
+        text-align: left;      /* Vänsterställer texten */
+        line-height: 1.6;      /* Ökar avståndet mellan raderna */
+        max-width: 850px;      /* Begränsar textens bredd */
+        margin: 15px auto;     /* Centrerar textområdet */
+    }
+
+    .content > h3 {
+        margin-top: 30px;      /* Skapar avstånd ovanför underrubrikerna */
+    }
+
+    .content > ul > li {
+        margin-bottom: 10px;   /* Skapar avstånd mellan punkterna */
+    }
+</style>
+
 	</head>
 	<body class="darkorange">														<!-- Byt denna till färgen som matchar innehållet (t.ex. i stil.css) -->
 		<div class="content">														<!-- Här är ditt innehåll om transporter -->
@@ -12,7 +31,7 @@
 			<p>
 				Hur vi tar oss till studier, jobb, träning eller på semester spelar en avgörande roll för både klimatet och vår närmiljö. I Sverige står inrikes transporter för ungefär en tredjedel av de totala utsläppen av växthusgaser, där personbilar och tunga lastbilar utgör den största delen. Eftersom vi alla behöver förflytta oss i vardagen är transportsektorn ett av de områden där både samhällets utveckling och våra egna vanor gör stor skillnad.
 			</p>
-			<img src="Screenshot_20261129_171934_Claude(1).jpg" alt="Graf över utsläpp från transporter" style="max-width: 100%; height: auto;">
+			<img src="Screenshot_20261129_171934_Claude(1).jpg" alt="Graf över utsläpp från transporter" style="width: 450px; max-width: 100%; height: auto; margin: 20px 0;">	<!-- Minskar bildens bredd, behåller proportionerna och skapar avstånd till texten -->
 
 			<h3>Jämförelse mellan olika färdmedel</h3>
 			<p>
@@ -25,7 +44,7 @@
 				<li><strong>Flyg:</strong> Flyget är det färdmedel som ger störst klimatpåverkan per rest kilometer, särskilt eftersom utsläppen sker på hög höjd där de förstärker växthuseffekten. En enda lång flygresa kan motsvara en stor del av en persons totala utsläpp under ett helt år.</li>
 				<li><strong>Båt och sjöfart:</strong> Sjöfarten är det mest energieffektiva sättet att transportera stora mängder gods över långa sträckor, men även för persontransporter som färjor och fritidsbåtar spelar valet av bränsle och fart stor roll. Snabba passagerarfärjor och motorbåtar drivs ofta av fossila bränslen och drar mycket energi vid höga hastigheter, vilket ger höga utsläpp och kan skada känsliga vattenmiljöer. Samtidigt sker en snabb utveckling inom sjöfarten med eldrivna färjor på kortare sträckor samt övergång till biobränslen, metanol och vindassistans för större fartyg.</li>
 			</ul>
-			<img src="Screenshot_20261129_171934_Claude(2).jpg" alt="Jämförelse av klimatpåverkan mellan olika färdmedel" style="max-width: 100%; height: auto;">
+			<img src="Screenshot_20261129_171934_Claude(2).jpg" alt="Jämförelse av klimatpåverkan mellan olika färdmedel" style="width: 600px; max-width: 100%; height: auto; margin: 20px 0;">	<!-- Anpassar bildens storlek och avstånd till texten -->
 
 			<h3>Framtidens fossilfria resor</h3>
 			<p>
@@ -47,7 +66,7 @@
 			</ul>
 			
 			<h2> Snabblänkar till alla delområden: </h2> 							<!-- låt detta vara kvar -->
-			<div class="delomrade">													<!--  Snabbt om vad för delområden vi har, bilderna är snabblänkar dit -->
+			<div class="delomrade">													<!-- Snabbt om vad för delområden vi har, bilderna är snabblänkar dit -->
 				<div>
 					<a href="Livsmedel.html" >
 						<img src="Livsmedel.png" style="width:40px;height:50px;">  	<!-- Länkar till livsmedelsidan -->
@@ -95,14 +114,14 @@
 		</div>
 		
 		<div class="footer">													<!-- Detta är footern som går över hela bredden längst ner -->
-			<div>																<!-- Första columnen i footern-->
+			<div>																<!-- Första columnen i footern -->
 				<h3> Kontakt </h3>
 				<p>Email: InfoHållbar@hallbar.se 
 				<br><br>
 				Telefonnummer: +4612345678
 				</p>
 			</div>
-			<div > 																<!-- Andra columnen i footern-->
+			<div > 																<!-- Andra columnen i footern -->
 				<h3>Öppettider telefon: </h3>
 				<p>
 				måndag:	 	09:00- 13:00 <br>
