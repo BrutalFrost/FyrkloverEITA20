@@ -1,4 +1,4 @@
-body {
+body {  				/* Hemsidans grundlayout med 3 kolumner */
 	display:grid;
 	grid-template-columns: 1fr 8fr 1fr;
 	grid-template-rows: 1fr auto;
@@ -10,13 +10,13 @@ body {
 	margin: 0px;
 	font-family: Arial, Helvetica, sans-serif;
 }
-.content {
+.content {			/* Innehållet i den mittersta kolumnen*/
 	grid-column: 2;
 	background-color: rgba(255,255,255,0.9);
 	padding: 20px 50px;
 	text-align: center;
 }
-.header { 
+.header { 			/* Heqader som ligger kvar högst upp när man scrollar */
 	background-color: rgba(255,255,255,0.7);
 	backdrop-filter: blur(10px);
 	color: black;
@@ -32,7 +32,7 @@ body {
 	box-sizing: border-box;
 }
 
-.page-content {
+.page-content {			/* Anpassar innehållsramen till hela fönstret */
 	position: fixed;
 	inset: 0;
 	width: 100%;
@@ -41,7 +41,7 @@ body {
 	background: transparent;
 }
 
-body.header-page {
+body.header-page {		/* Anpassar layouten för sidan som innehåller headern */
 	display: block;
 	height: 100vh;
 	min-height: 100vh;
@@ -51,7 +51,7 @@ body.header-page {
 	background: transparent;
 }
 
-.delomrade {
+.delomrade {			/* Delar upp delområdena i ett rutnät */
 	grid-template-columns: 1fr 1fr;
 	grid-template-rows: 1fr 1fr ;
 	display: grid;
@@ -62,7 +62,7 @@ body.header-page {
 	
 }
 
-.footer {
+.footer {			/* Footer med två kolumner som täcker sidans bredd */
 	background-color: var(--farg);
 	grid-column: 1/4 ;
 	grid-row: 2;
@@ -76,28 +76,28 @@ body.header-page {
 	margin: 0 -10px -10px;
 	
 }
-.knappar { 
+.knappar { 			/* Placerar navigationsknappar brevid varandra */
 	display: flex;
 	align-self: stretch;
 	font-size: 15px;
 	font-weight: Bold;
 }
-.knappar a {
+.knappar a {		/* Utseende på länkarna i headern */
 	color: black;
 	text-decoration: none;
 	display: flex;
 	align-items: center;
 	padding: 0 10px;
 }
-.knappar a:hover{ 
-	background: linear-gradient(to bottom, var(--farg),color-mix(in srgb, var(--farg) 50%, transparent));
+.knappar a:hover{ 		/* FÄrgövergång när muspekarn är över länken */
+	background: linear-gradient(to bottom, var(--farg),color-mix(in srgb, var(--farg) 50%, transparent));	
 	}
 	
-.knappar a.active {
+.knappar a.active {		/* Markerar vilken sida man befinner sig på */
 	background: rgb(from var(--farg) r g b/ 50%);
 }
 
-.knappar-btn {
+.knappar-btn {			/* Utseende på quizknappen i headern */
 	color: black;
 	text-decoration: none;
 	display: flex;
@@ -112,17 +112,16 @@ body.header-page {
 	--farg: #FFB459;
 }
 
-.knappar-btn:hover {
+.knappar-btn:hover {		/* FÄrgövergång när muspekaren är över knappen */
 	background: linear-gradient(to bottom, var(--farg), color-mix(in srgb, var(--farg) 50%, transparent));
 }
 
 
-
+/* Här kommer de färgklasser för delområdena --farg gör att man kan återanvända samma färg */
 .lightgreen{
 	--farg: #AEEB86;
 	background-color: color-mix(in srgb, var(--farg) 50%, transparent);
 }
-
 
 .lightbrown{
 	--farg: #D9C093;
@@ -137,32 +136,30 @@ body.header-page {
 .darkorange{
 	--farg: #FFB459;
 	background-color: color-mix(in srgb, var(--farg) 50%, transparent);
-	
-	
 }
+
 .green{
 	--farg: #83EBA6;
 	background-color: color-mix(in srgb, var(--farg) 50%, transparent);
-	
 }
 
-.mat-steg{
+.mat-steg{		/* Placerar bild och text brevid varandra */
 	display: grid;
 	grid-template-columns: 190px 1fr;
 	gap: 25px;
 	text-align: left;
 }    
-.mat-steg img {
+.mat-steg img {		/* Bestämmer bildens bredd och behåller proportioner */
     width: 190px;
     height: auto;
     
 }
-.mat-block {
+.mat-block {		/* Delar upp innehållet i tre lika breda kolumner */
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
 	gap: 25px;
 }
-.mat-block p{
+.mat-block p{		/* Ger textrutorna en grön bakgrund och rundad hörn */
 	--farg: #83EBA6;
 	background-color: color-mix(in srgb, var(--farg) 50%, transparent);
 	padding: 20px;
