@@ -109,7 +109,6 @@ body.header-page {
 	font-weight: bold;
 	cursor: pointer;
 	transition: background 0.3s ease;
-	--farg: #FFB459;
 }
 
 .knappar-btn:hover {
